@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MMO Chemist & Doctor Survey — Ratnagiri</title>
+  <title>MMO Chemist & Doctor Survey — Ratnagiri (68 SKUs)</title>
   <style>
     :root {
       --navy: #0C3249;
@@ -137,8 +137,8 @@
       color: #6b4506; font-size: 12px; font-weight: 600; padding: 3px 8px;
       border-radius: 7px; margin: 2px 0 8px; line-height: 1.3;
     }
-    .prod-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 11.5px; font-weight: 700; }
-    .meta-chip { background: #f1f5f9; color: var(--navy); padding: 3px 8px; border-radius: 6px; }
+    .prod-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 11px; font-weight: 700; }
+    .meta-chip { background: #f1f5f9; color: var(--navy); padding: 3px 7px; border-radius: 6px; }
     .meta-chip.scheme { background: #fee2e2; color: var(--red); }
     .status-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .status-btn {
@@ -214,7 +214,7 @@
     <div class="header-top">
       <div class="brand-title">
         <h1>MMO Chemist &amp; Doctor Survey</h1>
-        <p>Med Manor Organics • Ratnagiri, Maharashtra</p>
+        <p>Med Manor Organics • Ratnagiri • All 68 SKUs (Aug 2026 Price List)</p>
       </div>
       <div class="saved-badge" id="header-saved-badge">
         <span class="saved-dot"></span>
@@ -283,13 +283,13 @@
       </div>
 
       <div class="search-wrap">
-        <input type="text" id="brand-search" placeholder="Search Brand, Content (e.g. Bilastine), or Competitor..." />
+        <input type="text" id="brand-search" placeholder="Search Brand, Content, or Competitor..." />
         <button type="button" class="search-clear" id="search-clear-btn">×</button>
       </div>
       <div class="pill-strip" id="specialty-pills"></div>
       <div class="pill-strip" id="status-filter-pills"></div>
       <div class="results-meta">
-        <span id="results-count">Showing brands</span>
+        <span id="results-count">Showing 68 brands</span>
         <span id="filled-count" style="color:var(--green);">0 Filled</span>
       </div>
       <div id="product-list"></div>
@@ -342,57 +342,1190 @@
   <script>
     (function () {
       const PRODUCTS = [
-        // PEDIATRIC
-        { id: "p1", spec: "Pediatric", name: "Medogermina Oral Suspension", comp: "Bacillus clausii UBBC-07 (2 Billion Spores/5ml)", mrp: "₹64", scheme: "10+2", comps: ["Enterogermina (Sanofi)", "Vizylac (Unichem)", "Darolac (Aristo)", "Econorm (Dr. Reddy's)"] },
-        { id: "p2", spec: "Pediatric", name: "X-Rich Syrup (200ml)", comp: "Veg DHA, Black Elderberry, Beta-Glucan, Vitamins", mrp: "₹195", scheme: "10+1", comps: ["Zincovit (Apex)", "A to Z NS (Alkem)", "Immunoplus", "KiddiPharmaton"] },
-        { id: "p3", spec: "Pediatric", name: "Kufril-LS Junior Syrup", comp: "Levosalbutamol + Ambroxol + Guaiphenesin", mrp: "₹98", scheme: "10+2", comps: ["Ascoril-LS Junior (Glenmark)", "Grilinctus-BM (Franco)", "Macbery-LS (Macleods)", "Ambrodil-LX (Aristo)"] },
-        { id: "p4", spec: "Pediatric", name: "Kufril-D Junior Syrup", comp: "Dextromethorphan + CPM + Phenylephrine", mrp: "₹88", scheme: "10+2", comps: ["Ascoril-D Junior (Glenmark)", "Zedex-SF (Dr. Reddy's)", "Torex (Torque)", "Grilinctus-DX"] },
-        { id: "p5", spec: "Pediatric", name: "Kufril Drops", comp: "CPM + Phenylephrine Drops", mrp: "₹62", scheme: "10+2", comps: ["Sinarest Drops (Centaur)", "T-Minic Drops (GSK)", "Wikoryl Drops (Alembic)", "Solvin Cold Drops"] },
-        { id: "p6", spec: "Pediatric", name: "Zincold Drops", comp: "Phenylephrine + CPM Drops", mrp: "₹60", scheme: "10+2", comps: ["Sinarest Drops (Centaur)", "T-Minic Drops", "Febrex Plus Drops", "Maxtra Drops"] },
-        { id: "p7", spec: "Pediatric", name: "Zincold-AF Drops", comp: "PCM + Phenylephrine + CPM Drops", mrp: "₹72", scheme: "10+2", comps: ["T-Minic (GSK)", "Sinarest-AF", "Solvin Cold-AF", "Wikoryl-AF"] },
-        { id: "p8", spec: "Pediatric", name: "Zincold Syrup", comp: "PCM + Phenylephrine + CPM Suspension", mrp: "₹78", scheme: "10+2", comps: ["Sinarest Syrup (Centaur)", "Wikoryl Syrup (Alembic)", "Febrex Plus (Indoco)", "Cheston Cold"] },
-        { id: "p9", spec: "Pediatric", name: "Medmox-CV DS (228.5mg)", comp: "Amoxycillin 200mg + Clavulanic Acid 28.5mg", mrp: "₹67", scheme: "10+2", comps: ["Moxikind-CV (Mankind)", "Clavam (Alkem)", "Augmentin DDS (GSK)", "Amoxyclav (Abbott)"] },
-        { id: "p10", spec: "Pediatric", name: "Medmox-CV DDS (457mg)", comp: "Amoxycillin 400mg + Clavulanic Acid 57mg", mrp: "₹145", scheme: "10+1", comps: ["Augmentin DDS (GSK)", "Clavam BID (Alkem)", "Moxikind-CV Forte", "Advent Forte (Cipla)"] },
-        { id: "p11", spec: "Pediatric", name: "Kefmed-50 Dry Syrup", comp: "Cefixime 50mg/5ml", mrp: "₹56", scheme: "10+2", comps: ["Taxim-O (Alkem)", "Zifi-50 (FDC)", "Mahacef (Mankind)", "Cefolac (Macleods)"] },
-        { id: "p12", spec: "Pediatric", name: "Kefmed-100 DS", comp: "Cefixime 100mg/5ml", mrp: "₹84", scheme: "10+2", comps: ["Taxim-O Forte (Alkem)", "Zifi-100 (FDC)", "Mahacef-100", "Cefolac-100"] },
-        { id: "p13", spec: "Pediatric", name: "Kefmed-O Syrup", comp: "Cefixime + Ofloxacin", mrp: "₹96", scheme: "10+2", comps: ["Zifi-O (FDC)", "Taxim-O-Forte", "Mahacef-OZ", "Cefolac-O"] },
-        { id: "p14", spec: "Pediatric", name: "Bilamed-M Kid Syrup", comp: "Bilastine 10mg + Montelukast 4mg", mrp: "₹128", scheme: "10+2", comps: ["Bilasure-M Kid (Sun)", "Bilafav-M (Cipla)", "Bila-M Kid (Glenmark)", "Montair-FX Kid"] },
-        { id: "p15", spec: "Pediatric", name: "Bilamed Kid Syrup", comp: "Bilastine 10mg/5ml", mrp: "₹105", scheme: "10+2", comps: ["Bilasure Kid (Sun)", "Bilafav Kid (Cipla)", "Bila-20 (Glenmark)", "Allegra Susp (Sanofi)"] },
-        { id: "p16", spec: "Pediatric", name: "Parawel-125 Suspension", comp: "Paracetamol 125mg/5ml", mrp: "₹42", scheme: "10+2", comps: ["Calpol-120 (GSK)", "Crocin-120 (Haleon)", "Dolo-125 (Micro)", "P-125 (Apex)"] },
-        { id: "p17", spec: "Pediatric", name: "Parawel-250 Suspension", comp: "Paracetamol 250mg/5ml", mrp: "₹52", scheme: "10+2", comps: ["Calpol-250 (GSK)", "Crocin-240", "Dolo-250 (Micro)", "Sumo L-250"] },
-        { id: "p18", spec: "Pediatric", name: "Parawel-M Suspension", comp: "Mefenamic Acid 50mg + Paracetamol 125mg", mrp: "₹64", scheme: "10+2", comps: ["Meftal-P (Blue Cross)", "Mefkind-P (Mankind)", "Ibugesic Plus", "Combiflam Susp"] },
-        { id: "p19", spec: "Pediatric", name: "Gofull Drops", comp: "Simethicone + Dill Oil + Fennel Oil", mrp: "₹58", scheme: "10+2", comps: ["Colicaid Drops (Meyer)", "Neopeptine (Raptakos)", "Colimex (Wallace)", "Espumisan"] },
-        { id: "p20", spec: "Pediatric", name: "Medogermina Plus", comp: "Probiotic + Prebiotic Sachet", mrp: "₹32", scheme: "10+2", comps: ["Darolac Sachet (Aristo)", "Bifilac Sachet (Tablets)", "Vizylac Rich", "Sporlac Sachet"] },
-        { id: "p21", spec: "Pediatric", name: "Medmox-CV Drops", comp: "Amoxycillin 80mg + Clavulanic 11.4mg", mrp: "₹68", scheme: "10+2", comps: ["Moxikind-CV Drops", "Clavam Drops (Alkem)", "Augmentin Drops", "Advent Drops"] },
-        { id: "p22", spec: "Pediatric", name: "Zincomax Syrup", comp: "Zinc Acetate 20mg/5ml", mrp: "₹55", scheme: "10+2", comps: ["Zinconia (Zuventus)", "Zincovit Drops", "Z-20 (FDC)", "Ors-Zinc"] },
-        // GP / PHYSICIAN
-        { id: "g1", spec: "GP / Physician", name: "Medmox-CV 625 Tablet", comp: "Amoxycillin 500mg + Clavulanic Acid 125mg", mrp: "₹223", scheme: "10+2", comps: ["Augmentin 625 (GSK)", "Moxikind-CV 625 (Mankind)", "Clavam 625 (Alkem)", "Amoxyclav 625"] },
-        { id: "g2", spec: "GP / Physician", name: "Kefmed-200 LB Tablet", comp: "Cefixime 200mg + Lactic Acid Bacillus", mrp: "₹142", scheme: "10+2", comps: ["Taxim-O 200 (Alkem)", "Zifi 200 (FDC)", "Mahacef 200 (Mankind)", "Cefolac 200"] },
-        { id: "g3", spec: "GP / Physician", name: "Kefmed-O Tablet", comp: "Cefixime 200mg + Ofloxacin 200mg", mrp: "₹195", scheme: "10+2", comps: ["Zifi-O (FDC)", "Taxim-O-Forte", "Mahacef-OZ", "Cefolac-O"] },
-        { id: "g4", spec: "GP / Physician", name: "Bilamed-M Tablet", comp: "Bilastine 20mg + Montelukast 10mg", mrp: "₹178", scheme: "10+2", comps: ["Bilasure-M (Sun)", "Bilafav-M (Cipla)", "Montair-FX (Cipla)", "Allegra-M (Sanofi)"] },
-        { id: "g5", spec: "GP / Physician", name: "Bilamed-20 Tablet", comp: "Bilastine 20mg", mrp: "₹135", scheme: "10+2", comps: ["Bilasure 20 (Sun)", "Bilafav 20 (Cipla)", "Bila-20 (Glenmark)", "Allegra 180 (Sanofi)"] },
-        { id: "g6", spec: "GP / Physician", name: "Kufril-LS Syrup (100ml)", comp: "Levosalbutamol + Ambroxol + Guaiphenesin", mrp: "₹118", scheme: "10+2", comps: ["Ascoril-LS (Glenmark)", "Macbery-LS (Macleods)", "Ambrodil-LX", "Bro-Zedex"] },
-        { id: "g7", spec: "GP / Physician", name: "Kufril-D Syrup (100ml)", comp: "Dextromethorphan + CPM + Phenylephrine", mrp: "₹112", scheme: "10+2", comps: ["Ascoril-D (Glenmark)", "Zedex (Dr. Reddy's)", "Grilinctus-DX", "Torex"] },
-        { id: "g8", spec: "GP / Physician", name: "Zincold Tablet", comp: "PCM + Phenylephrine + CPM + Caffeine", mrp: "₹48", scheme: "10+2", comps: ["Sinarest New (Centaur)", "Wikoryl (Alembic)", "Cheston Cold (Cipla)", "Solvin Cold"] },
-        { id: "g9", spec: "GP / Physician", name: "Parawel-650 Tablet", comp: "Paracetamol 650mg", mrp: "₹34", scheme: "10+2", comps: ["Dolo-650 (Micro)", "Calpol-650 (GSK)", "Crocin-650", "P-650 (Apex)"] },
-        { id: "g10", spec: "GP / Physician", name: "Panmed-DSR Capsule", comp: "Pantoprazole 40mg + Domperidone 30mg SR", mrp: "₹145", scheme: "10+2", comps: ["Pan-D (Alkem)", "Pantocid-DSR (Sun)", "Pantodac-DSR (Zydus)", "Razo-D"] },
-        { id: "g11", spec: "GP / Physician", name: "Rabmed-DSR Capsule", comp: "Rabeprazole 20mg + Domperidone 30mg SR", mrp: "₹138", scheme: "10+2", comps: ["Razo-D (Dr. Reddy's)", "Rabekind-DSR (Mankind)", "Cyra-D (Systopic)", "Rekool-D"] },
-        { id: "g12", spec: "GP / Physician", name: "Azimed-500 Tablet", comp: "Azithromycin 500mg", mrp: "₹132", scheme: "10+2", comps: ["Azee-500 (Cipla)", "Azithral-500 (Alembic)", "Azicip-500", "Zady-500"] },
-        { id: "g13", spec: "GP / Physician", name: "Aceclomed-SP Tablet", comp: "Aceclofenac + Paracetamol + Serratiopeptidase", mrp: "₹115", scheme: "10+2", comps: ["Zerodol-SP (Ipca)", "Hifenac-SP (Intas)", "Aldigesic-SP", "Signoflam"] },
-        { id: "g14", spec: "GP / Physician", name: "Aceclomed-P Tablet", comp: "Aceclofenac 100mg + Paracetamol 325mg", mrp: "₹68", scheme: "10+2", comps: ["Zerodol-P (Ipca)", "Hifenac-P (Intas)", "Aldigesic-P", "Acemiz Plus"] },
-        { id: "g15", spec: "GP / Physician", name: "X-Rich Capsule", comp: "Multivitamin + Multimineral + Antioxidants", mrp: "₹165", scheme: "10+1", comps: ["Zincovit (Apex)", "A to Z (Alkem)", "Becosules (Pfizer)", "Supradyn (Bayer)"] },
-        // DERMA
-        { id: "d1", spec: "Derma", name: "Bilamed-40 Tablet", comp: "Bilastine 40mg", mrp: "₹185", scheme: "10+1", comps: ["Bilasure-40 (Sun)", "Bilafav-40", "Bila-40", "Allegra-180"] },
-        { id: "d2", spec: "Derma", name: "Itramed-200 Capsule", comp: "Itraconazole 200mg", mrp: "₹240", scheme: "10+1", comps: ["Canditral-200 (Glenmark)", "Itrasys-200 (Systopic)", "Itycon-200", "Itaspor-200"] },
-        { id: "d3", spec: "Derma", name: "Lulimed Cream (30g)", comp: "Luliconazole 1% Cream", mrp: "₹220", scheme: "10+2", comps: ["Lulifin (Sun)", "Lulican (Glenmark)", "Lulizol (Mankind)", "Lulimac (Macleods)"] },
-        { id: "d4", spec: "Derma", name: "Ketomed-Z Shampoo", comp: "Ketoconazole 2% + ZPTO 1%", mrp: "₹195", scheme: "10+2", comps: ["Ketocip (Cipla)", "Scalpe Plus (Glenmark)", "Nizral (J&J)", "Danfree (Cipla)"] },
-        { id: "d5", spec: "Derma", name: "Clobemed-GM Cream", comp: "Clobetasol + Gentamicin + Miconazole", mrp: "₹88", scheme: "10+2", comps: ["Lobate-GM (Abbott)", "Clop-GM (Zydus)", "Tenovate-GN (GSK)", "Panderm+ (Macleods)"] },
-        // DENTAL
-        { id: "dn1", spec: "Dental", name: "Medmox-CV 625 (Dental)", comp: "Amoxycillin 500mg + Clavulanic Acid 125mg", mrp: "₹223", scheme: "10+2", comps: ["Augmentin 625 (GSK)", "Moxikind-CV 625", "Clavam 625", "Advent 625"] },
-        { id: "dn2", spec: "Dental", name: "Ketomed-DT Tablet", comp: "Ketorolac Tromethamine 10mg DT", mrp: "₹135", scheme: "10+2", comps: ["Ketorol-DT (Dr. Reddy's)", "Keto-DT", "Dentacool", "Ketofresh-DT"] },
-        { id: "dn3", spec: "Dental", name: "Aceclomed-SP (Dental)", comp: "Aceclofenac + PCM + Serratiopeptidase", mrp: "₹115", scheme: "10+2", comps: ["Zerodol-SP (Ipca)", "Hifenac-SP", "Chymoral Forte", "Signoflam"] },
-        { id: "dn4", spec: "Dental", name: "Ornimed-O Tablet", comp: "Ofloxacin 200mg + Ornidazole 500mg", mrp: "₹128", scheme: "10+2", comps: ["O2 (Medley)", "Zenflox-OZ (Mankind)", "Ornof (Aristo)", "Oflomac-OZ"] }
-      ];
+  {
+    "id": "mmo_1",
+    "spec": "Derma",
+    "name": "BABY SKINN - 75 gm.",
+    "comp": "Gentle Baby Syndet Bar (75g)",
+    "mrp": "₹160.17",
+    "ptr": "₹122.03",
+    "pts": "₹109.83",
+    "batch": "C 055",
+    "scheme": "10 + 2",
+    "comps": [
+      "Sofybar (KLM)",
+      "Daffy (Mankind)",
+      "Sebamed (USV)",
+      "Dermadew (H&H)",
+      "Gentle Baby Soap (Himalaya)",
+      "Moisturex Syndet (Sun Pharma)",
+      "Cetaphil (Galderma)"
+    ]
+  },
+  {
+    "id": "mmo_2",
+    "spec": "Dental",
+    "name": "BENZIN Gargle - 100ml",
+    "comp": "Benzydamine Hydrochloride 0.15% w/w Gargle",
+    "mrp": "₹97.00",
+    "ptr": "₹73.90",
+    "pts": "₹66.51",
+    "batch": "HBG 139",
+    "scheme": "10 + 2",
+    "comps": [
+      "Tantum Oral Rinse",
+      "Benzydine",
+      "Zydus Benzydamine"
+    ]
+  },
+  {
+    "id": "mmo_3",
+    "spec": "GP / Physician",
+    "name": "BILAMED / 10`s",
+    "comp": "Bilastine 20mg Tablet (Non-sedating)",
+    "mrp": "₹135.00",
+    "ptr": "₹102.86",
+    "pts": "₹92.57",
+    "batch": "HBM 109A",
+    "scheme": "10 + 2",
+    "comps": [
+      "Bilazap (Glenmark)",
+      "Bilanix (Ajanta)",
+      "Bilanta (Ajanta)",
+      "Bilagra (Lupin)",
+      "Bilasure (Sun)",
+      "Billargic (Cipla)",
+      "Byloza (Lupin)",
+      "Ubil (Dr Reddy's)"
+    ]
+  },
+  {
+    "id": "mmo_4",
+    "spec": "Pediatric",
+    "name": "BILAMED M SUSPENSION - 60ml",
+    "comp": "Bilastine 10mg + Montelukast 4mg / 5ml Suspension",
+    "mrp": "₹118.13",
+    "ptr": "₹90.00",
+    "pts": "₹81.00",
+    "batch": "RIAA05",
+    "scheme": "10 + 1",
+    "comps": [
+      "Bilachek-M (Mankind)",
+      "Bilambic-M (Alembic)",
+      "Bilatin-M (Macleods)",
+      "Bilajoy-M (Talent)"
+    ]
+  },
+  {
+    "id": "mmo_5",
+    "spec": "GP / Physician",
+    "name": "BILAMED M TAB -10`S",
+    "comp": "Bilastine 20mg + Montelukast 10mg (Bilayered Tab)",
+    "mrp": "₹180.00",
+    "ptr": "₹137.14",
+    "pts": "₹123.43",
+    "batch": "HLM 114",
+    "scheme": "10 + 2",
+    "comps": [
+      "Bilachek-M (Mankind)",
+      "Bilambic-M (Alembic)",
+      "Bilatin-M (Macleods)",
+      "Bilajoy-M (Talent)"
+    ]
+  },
+  {
+    "id": "mmo_6",
+    "spec": "Derma",
+    "name": "CALORA+ LOTION - 100ml",
+    "comp": "Calamine 10% + Vitamin E 0.5% Lotion",
+    "mrp": "₹285.00",
+    "ptr": "₹217.14",
+    "pts": "₹195.43",
+    "batch": "HCE 229",
+    "scheme": "10 + 2",
+    "comps": [
+      "Calapure A (Mankind)",
+      "Calkem (Alkem)",
+      "Calken (Kenil)",
+      "Dermadew Caloe (H&H)",
+      "Dermacalm (GSK)"
+    ]
+  },
+  {
+    "id": "mmo_7",
+    "spec": "Derma",
+    "name": "CALORA+ LOTION - 60ml",
+    "comp": "Calamine 10% + Vitamin E 0.5% Lotion",
+    "mrp": "₹180.00",
+    "ptr": "₹137.14",
+    "pts": "₹123.43",
+    "batch": "HCE 240",
+    "scheme": "10 + 2",
+    "comps": [
+      "Calapure A (Mankind)",
+      "Calkem (Alkem)",
+      "Calken (Kenil)",
+      "Dermadew Caloe (H&H)",
+      "Dermacalm (GSK)"
+    ]
+  },
+  {
+    "id": "mmo_8",
+    "spec": "Derma",
+    "name": "CALORA-AF ANTI-ITCH LOTION-100ML",
+    "comp": "Pramoxine HCl 1% + Calamine 10% + Allantoin 0.5% + Vit E 0.5%",
+    "mrp": "₹386.00",
+    "ptr": "₹261.69",
+    "pts": "₹235.53",
+    "batch": "R26008",
+    "scheme": "10 + 2",
+    "comps": [
+      "Ramoken (FDC)",
+      "Allegix (Intas)",
+      "Relzin (Relgro Lifesciences)",
+      "Foristal (Oaknet)"
+    ]
+  },
+  {
+    "id": "mmo_9",
+    "spec": "Derma",
+    "name": "CALORA-AF ANTI-ITCH LOTION-60ML",
+    "comp": "Pramoxine HCl 1% + Calamine 10% + Allantoin 0.5% + Vit E 0.5%",
+    "mrp": "₹252.00",
+    "ptr": "₹170.85",
+    "pts": "₹153.76",
+    "batch": "R26009",
+    "scheme": "10 + 2",
+    "comps": [
+      "Ramoken (FDC)",
+      "Allegix (Intas)",
+      "Relzin (Relgro Lifesciences)",
+      "Foristal (Oaknet)"
+    ]
+  },
+  {
+    "id": "mmo_10",
+    "spec": "GP / Physician",
+    "name": "CARIPAP - PE TAB - 15 s",
+    "comp": "Carica Papaya 1100mg + Cucurbita Pepo Seed Extract 100mg",
+    "mrp": "₹632.81",
+    "ptr": "₹482.14",
+    "pts": "₹433.93",
+    "batch": "CET-004",
+    "scheme": "10 + 3",
+    "comps": [
+      "Caripaya (Meyer)",
+      "Caripapa (Lupin)",
+      "Platenza (Himalaya)"
+    ]
+  },
+  {
+    "id": "mmo_11",
+    "spec": "Pediatric",
+    "name": "CARIPAP SYRUP - 150ml",
+    "comp": "Carica Papaya Leaf Extract 275mg / 5ml Syrup (Mango)",
+    "mrp": "₹413.44",
+    "ptr": "₹315.00",
+    "pts": "₹283.50",
+    "batch": "CRPP-101",
+    "scheme": "10 + 3",
+    "comps": [
+      "Caripaya (Meyer)",
+      "Caripapa (Lupin)",
+      "Platenza (Himalaya)"
+    ]
+  },
+  {
+    "id": "mmo_12",
+    "spec": "GP / Physician",
+    "name": "CARIPAP TABLETS / 15`s",
+    "comp": "Carica Papaya Leaf Extract 1100mg Tablet",
+    "mrp": "₹464.00",
+    "ptr": "₹353.52",
+    "pts": "₹318.17",
+    "batch": "CPT-013",
+    "scheme": "10 + 3",
+    "comps": [
+      "Caripaya (Meyer)",
+      "Caripapa (Lupin)",
+      "Platenza (Himalaya)"
+    ]
+  },
+  {
+    "id": "mmo_13",
+    "spec": "Dental",
+    "name": "DENTACAIN GEL - 10 gm.",
+    "comp": "Choline Salicylate 8.7% + Benzalkonium Cl 0.01% + Lignocaine 2%",
+    "mrp": "₹24.00",
+    "ptr": "₹18.29",
+    "pts": "₹16.46",
+    "batch": "HDT 139A",
+    "scheme": "10 + 2",
+    "comps": [
+      "Zytee RB",
+      "Dologel",
+      "Mucopain",
+      "Orasep"
+    ]
+  },
+  {
+    "id": "mmo_14",
+    "spec": "Pediatric",
+    "name": "GOFULL SY - 200ml",
+    "comp": "10 Natural Herbs (Kutki, Guduchi, Vidang, Saunf, Yavani, etc.)",
+    "mrp": "₹160.00",
+    "ptr": "₹121.90",
+    "pts": "₹109.71",
+    "batch": "GFS-180",
+    "scheme": "10 + 2",
+    "comps": [
+      "Aptimust (Mankind)",
+      "Longifen A (Mankind)",
+      "Hapenz (Tablets India)",
+      "Havfull (Sagar Pharma)",
+      "Cypon (Geno)",
+      "Ciplactin (Cipla)"
+    ]
+  },
+  {
+    "id": "mmo_15",
+    "spec": "Pediatric",
+    "name": "KEFMED 100 Dry SUSP - 30ml",
+    "comp": "Cefpodoxime Proxetil 100mg / 5ml Dry Suspension",
+    "mrp": "₹198.00",
+    "ptr": "₹150.86",
+    "pts": "₹135.77",
+    "batch": "EKU03AHB",
+    "scheme": "10 + 3",
+    "comps": [
+      "Cefoprox-100 (Cipla)",
+      "Gudcef-100 (Mankind)",
+      "Cepodem-100 (Sun)"
+    ]
+  },
+  {
+    "id": "mmo_16",
+    "spec": "GP / Physician",
+    "name": "KEFMED 200 DT - 10`s",
+    "comp": "Cefpodoxime Proxetil 200mg Dispersible Tablet (Banana)",
+    "mrp": "₹210.00",
+    "ptr": "₹160.00",
+    "pts": "₹144.00",
+    "batch": "EKU02AIB",
+    "scheme": "10 + 3",
+    "comps": [
+      "Cefoprox-200 (Cipla)",
+      "Gudcef-200 (Mankind)",
+      "Cepodem-200 (Sun)"
+    ]
+  },
+  {
+    "id": "mmo_17",
+    "spec": "Pediatric",
+    "name": "KEFMED 50 Dry SUSP - 30ml",
+    "comp": "Cefpodoxime Proxetil 50mg / 5ml Dry Suspension",
+    "mrp": "₹109.00",
+    "ptr": "₹83.05",
+    "pts": "₹74.74",
+    "batch": "EKU04AGB",
+    "scheme": "10 + 3",
+    "comps": [
+      "Cefoprox-50 (Cipla)",
+      "Gudcef-50 (Mankind)",
+      "Cepodem-50 (Sun)"
+    ]
+  },
+  {
+    "id": "mmo_18",
+    "spec": "GP / Physician",
+    "name": "KEFMED CV 325 TAB - 10`s",
+    "comp": "Cefpodoxime 200mg + Clavulanic Acid 125mg Tablet",
+    "mrp": "₹345.00",
+    "ptr": "₹262.86",
+    "pts": "₹236.57",
+    "batch": "EKU03ADB",
+    "scheme": "10 + 3",
+    "comps": [
+      "Cefoprox-CV (Cipla)",
+      "Gudcef-CV (Mankind)",
+      "Cepodem-XP (Sun)"
+    ]
+  },
+  {
+    "id": "mmo_19",
+    "spec": "GP / Physician",
+    "name": "KEFMED-O TAB - 10`s",
+    "comp": "Cefpodoxime 200mg + Ofloxacin 200mg Tablet",
+    "mrp": "₹255.00",
+    "ptr": "₹194.29",
+    "pts": "₹174.86",
+    "batch": "EKU01AEB",
+    "scheme": "10 + 3",
+    "comps": [
+      "Zifi-O (FDC)",
+      "Cefi-O (Abott)",
+      "Taxim-OF (Alkem)",
+      "Omnix-O (Cipla)",
+      "Hifen Plus (Hetero Drugs)",
+      "Office (Hetero Drugs)",
+      "Milixim-O (Glenmark)",
+      "Cefolac-O (Macleods)",
+      "CO2 (Medley)"
+    ]
+  },
+  {
+    "id": "mmo_20",
+    "spec": "Derma",
+    "name": "KETOMED+ MEDICATED SOAP  - 50gm",
+    "comp": "Ketoconazole 2% + Vitamin E 1% Medicated Soap (TFM 76%)",
+    "mrp": "₹128.14",
+    "ptr": "₹97.63",
+    "pts": "₹87.87",
+    "batch": "HKM 232",
+    "scheme": "11 + 1",
+    "comps": [
+      "Ketostar (Mankind)",
+      "Kenz (KLM)",
+      "Novale (Palson Drug)",
+      "Ketofly (Leeford)",
+      "Candid KZ (Glenmark)"
+    ]
+  },
+  {
+    "id": "mmo_21",
+    "spec": "Derma",
+    "name": "KETONATE - 15gm",
+    "comp": "Ketoconazole 2% + Beclomethasone 0.025% + Neomycin 0.5% Cream",
+    "mrp": "₹139.00",
+    "ptr": "₹105.90",
+    "pts": "₹95.31",
+    "batch": "HKN 170",
+    "scheme": "10 + 2",
+    "comps": [
+      "Quadriderm RF (MSD)",
+      "Candid-B (Glenmark)",
+      "Panderm+ (Macleods)"
+    ]
+  },
+  {
+    "id": "mmo_22",
+    "spec": "Dental",
+    "name": "KGESIC-DT TAB - 10`s",
+    "comp": "Ketorolac Tromethamine 10mg Dispersible Tablet (Orange)",
+    "mrp": "₹68.00",
+    "ptr": "₹51.81",
+    "pts": "₹46.63",
+    "batch": "APT-T1082",
+    "scheme": "10 + 2",
+    "comps": [
+      "Ketorol-DT (Dr. Reddy's)",
+      "Keto-DT",
+      "Dentacool"
+    ]
+  },
+  {
+    "id": "mmo_23",
+    "spec": "Pediatric",
+    "name": "KUFRIL- A DROPS / 15ml",
+    "comp": "Ambroxol HCl 7.5mg / 1ml Drops (Raspberry)",
+    "mrp": "₹46.50",
+    "ptr": "₹35.43",
+    "pts": "₹31.89",
+    "batch": "HKA 202A",
+    "scheme": "9 + 1",
+    "comps": [
+      "Ambrodil Drops (Aristo)",
+      "Mucolite Drops (Dr. Reddy's)"
+    ]
+  },
+  {
+    "id": "mmo_24",
+    "spec": "Pediatric",
+    "name": "KUFRIL D JUNIOR - 60ml",
+    "comp": "Dextromethorphan 10mg + CPM 2mg + Phenylephrine 5mg / 5ml",
+    "mrp": "₹94.00",
+    "ptr": "₹71.62",
+    "pts": "₹64.46",
+    "batch": "HKJ 142",
+    "scheme": "10 + 2",
+    "comps": [
+      "Anarex DX (Comed)",
+      "Cheritech (Srinivas Gujarat)",
+      "Respinil D (SKN Organics)",
+      "Cofrest DM (RKM Healthcare)",
+      "D Koff Syrup (Surya Pharma)"
+    ]
+  },
+  {
+    "id": "mmo_25",
+    "spec": "GP / Physician",
+    "name": "KUFRIL D SYRUP - 100ml",
+    "comp": "Dextromethorphan 15mg + CPM 2mg + Phenylephrine 5mg / 5ml",
+    "mrp": "₹143.00",
+    "ptr": "₹108.95",
+    "pts": "₹98.06",
+    "batch": "HKD 241",
+    "scheme": "5 + 1",
+    "comps": [
+      "Ascoril D (Glenmark)",
+      "Alex (Glenmark)",
+      "TusQ DX (Blue Cross)",
+      "Asthakind DX (Mankind)",
+      "KEP D (Kepler HC)",
+      "Solvin DX (IPCA)",
+      "Grilinctus DX (Franco Indian)"
+    ]
+  },
+  {
+    "id": "mmo_26",
+    "spec": "GP / Physician",
+    "name": "KUFRIL EXPECTORANT - 100 ml",
+    "comp": "Terbutaline 1.25mg + Ambroxol 15mg + Guaiphenesin 50mg / 5ml",
+    "mrp": "₹147.00",
+    "ptr": "₹112.00",
+    "pts": "₹100.80",
+    "batch": "HKF 222",
+    "scheme": "5 + 1",
+    "comps": [
+      "Kofarest (Centaur)",
+      "TusQ X (Blue Cross)",
+      "Aerodil (Zydus)",
+      "Cofstop A (Apex)",
+      "Norvent (Alkem)",
+      "LCF (Lupin)",
+      "Zedex (Wockhardt)"
+    ]
+  },
+  {
+    "id": "mmo_27",
+    "spec": "Pediatric",
+    "name": "KUFRIL -LS - 100ml",
+    "comp": "Levosalbutamol 0.5mg + Ambroxol 15mg + Guaiphenesin 50mg / 5ml",
+    "mrp": "₹138.00",
+    "ptr": "₹105.14",
+    "pts": "₹94.63",
+    "batch": "HLS 635",
+    "scheme": "5 + 1",
+    "comps": [
+      "Ascoril LS (Glenmark)",
+      "Macberry LS (Macleods)",
+      "Brozedex LS (Dr Reddy's)",
+      "Asthakind LS (Mankind)",
+      "Ambrodil LX (Cipla)",
+      "Chericof LS (Sun)",
+      "Respicure LS (Corona)"
+    ]
+  },
+  {
+    "id": "mmo_28",
+    "spec": "Pediatric",
+    "name": "KUFRIL -LS DROPS - 15ml",
+    "comp": "Levosalbutamol 0.25mg + Ambroxol 7.5mg + Guaiphenesin 12.5mg / 1ml",
+    "mrp": "₹15.00",
+    "ptr": "₹11.43",
+    "pts": "₹10.29",
+    "batch": "HKL 288",
+    "scheme": "10 + 2",
+    "comps": [
+      "Ascoril LS (Glenmark)",
+      "Kofarest PD (Centaur)",
+      "Brozedex LS (Dr Reddy's)",
+      "Brozeet LS (Alembic)",
+      "Usal LS (Seagul)",
+      "Turby LS (Nest Pharma)"
+    ]
+  },
+  {
+    "id": "mmo_29",
+    "spec": "GP / Physician",
+    "name": "KUFRIL -LS PLUS - 100ml",
+    "comp": "Levosalbutamol 1mg + Ambroxol 30mg + Guaiphenesin 50mg / 5ml",
+    "mrp": "₹129.38",
+    "ptr": "₹98.58",
+    "pts": "₹88.72",
+    "batch": "HLP 161",
+    "scheme": "5 + 1",
+    "comps": [
+      "Ascoril LS (Glenmark)",
+      "Macberry LS (Macleods)",
+      "Brozedex LS (Dr Reddy's)",
+      "Asthakind LS (Mankind)",
+      "Ambrodil LX (Cipla)",
+      "Chericof LS (Sun)",
+      "Zerotuss LS (Aristo)"
+    ]
+  },
+  {
+    "id": "mmo_30",
+    "spec": "GP / Physician",
+    "name": "KUFRIL-SF EXPECTORANT - 100ml",
+    "comp": "Terbutaline 1.25mg + Ambroxol 15mg + Guaiphenesin 50mg (Sugar-Free)",
+    "mrp": "₹139.00",
+    "ptr": "₹105.90",
+    "pts": "₹95.31",
+    "batch": "HFS 106A",
+    "scheme": "5 + 1",
+    "comps": [
+      "Broncocare SF",
+      "Azicoff-EX SF",
+      "Bacantus Syrup"
+    ]
+  },
+  {
+    "id": "mmo_31",
+    "spec": "Dental",
+    "name": "MEDMOX CV 625 / 10`s",
+    "comp": "Amoxicillin 500mg + Potassium Clavulanate 125mg Tablet",
+    "mrp": "₹172.20",
+    "ptr": "₹131.20",
+    "pts": "₹118.08",
+    "batch": "EKQ02ACB",
+    "scheme": "10 + 3",
+    "comps": [
+      "Clavum (Alkem)",
+      "Moxikind CV (Mankind)",
+      "Moxiforce CV (Mankind)",
+      "Moxclav (Sun)",
+      "Mox CV (Sun)",
+      "Mega CV (Aristo)",
+      "Sensiclav (Macleods)",
+      "Polyclav (Macleods)",
+      "MPX CV (Hetero)"
+    ]
+  },
+  {
+    "id": "mmo_32",
+    "spec": "Pediatric",
+    "name": "MEDMOX-CV DROPS -10ml",
+    "comp": "Amoxicillin 80mg + Potassium Clavulanate 11.4mg Drops (91.4mg)",
+    "mrp": "₹126.00",
+    "ptr": "₹96.00",
+    "pts": "₹86.40",
+    "batch": "CADV7003",
+    "scheme": "10 + 2",
+    "comps": [
+      "Clavum (Alkem)",
+      "Moxikind CV (Mankind)",
+      "Moxiforce CV (Mankind)",
+      "Moxclav (Sun)",
+      "Mox CV (Sun)",
+      "Mega CV (Aristo)",
+      "Sensiclav (Macleods)",
+      "Polyclav (Macleods)",
+      "MPX CV (Hetero)"
+    ]
+  },
+  {
+    "id": "mmo_33",
+    "spec": "Pediatric",
+    "name": "MEDMOX-CV Dry SYRUP - 30ml",
+    "comp": "Amoxicillin 200mg + Potassium Clavulanate 28.5mg Dry Syrup (228.5mg)",
+    "mrp": "₹64.90",
+    "ptr": "₹49.45",
+    "pts": "₹44.50",
+    "batch": "CADT7002",
+    "scheme": "10 + 2",
+    "comps": [
+      "Clavum (Alkem)",
+      "Moxikind CV (Mankind)",
+      "Moxiforce CV (Mankind)",
+      "Moxclav (Sun)",
+      "Mox CV (Sun)",
+      "Mega CV (Aristo)",
+      "Sensiclav (Macleods)",
+      "Polyclav (Macleods)",
+      "MPX CV (Hetero)"
+    ]
+  },
+  {
+    "id": "mmo_34",
+    "spec": "Pediatric",
+    "name": "MEDMOX-CV FORTE DRY SYRUP - 30ml",
+    "comp": "Amoxicillin 400mg + Potassium Clavulanate 57mg Dry Syrup (457mg)",
+    "mrp": "₹180.00",
+    "ptr": "₹137.14",
+    "pts": "₹123.43",
+    "batch": "CADU7001",
+    "scheme": "10 + 2",
+    "comps": [
+      "Clavum (Alkem)",
+      "Moxikind CV (Mankind)",
+      "Moxiforce CV (Mankind)",
+      "Moxclav (Sun)",
+      "Mox CV (Sun)",
+      "Mega CV (Aristo)",
+      "Sensiclav (Macleods)",
+      "Polyclav (Macleods)",
+      "MPX CV (Hetero)"
+    ]
+  },
+  {
+    "id": "mmo_35",
+    "spec": "Pediatric",
+    "name": "MEDOGERMINA / 5ml*12`s",
+    "comp": "Bacillus clausii UBBC-07 (2 Billion Spores / 5ml Vial, Orange)",
+    "mrp": "₹612.00",
+    "ptr": "₹466.29",
+    "pts": "₹419.66",
+    "batch": "MED000826",
+    "scheme": "9 + 3",
+    "comps": [
+      "Tufpro (Sun Pharma)",
+      "Entromax (Mankind)",
+      "Entroflora (Macleods)",
+      "Novogermina (Alkem)",
+      "Progermina (Aristo)",
+      "Gutgermina (Apex)",
+      "Biogermina (Aristo)",
+      "Enterclausii (Fourts India)"
+    ]
+  },
+  {
+    "id": "mmo_36",
+    "spec": "GP / Physician",
+    "name": "M-NEURON SYRUP - 150 ml",
+    "comp": "Neurotonic / Vitamin B-Complex Syrup (150ml)",
+    "mrp": "₹38.00",
+    "ptr": "₹28.95",
+    "pts": "₹26.06",
+    "batch": "FMS 450",
+    "scheme": "10 + 1",
+    "comps": [
+      "Neurobion",
+      "Becosules",
+      "Polybion"
+    ]
+  },
+  {
+    "id": "mmo_37",
+    "spec": "Pediatric",
+    "name": "NIN2SIX SYRUP - 60ml",
+    "comp": "Levocetirizine + Montelukast Pediatric Syrup",
+    "mrp": "₹118.13",
+    "ptr": "₹90.00",
+    "pts": "₹81.00",
+    "batch": "HNS 107",
+    "scheme": "10 + 2",
+    "comps": [
+      "Montair LC Kid",
+      "Monticop",
+      "Levocet-M",
+      "Montral"
+    ]
+  },
+  {
+    "id": "mmo_38",
+    "spec": "Pediatric",
+    "name": "PARAWEL 125 - 60ml",
+    "comp": "Paracetamol Paediatric Oral Suspension IP 125mg / 5ml",
+    "mrp": "₹23.94",
+    "ptr": "₹18.24",
+    "pts": "₹16.42",
+    "batch": "HPS 124",
+    "scheme": "10 + 2",
+    "comps": [
+      "Calpol-120 (GSK)",
+      "Crocin-120",
+      "Dolo-125"
+    ]
+  },
+  {
+    "id": "mmo_39",
+    "spec": "Pediatric",
+    "name": "PARAWEL SUSP - 60ml",
+    "comp": "Paracetamol Paediatric Oral Suspension IP 250mg / 5ml",
+    "mrp": "₹42.84",
+    "ptr": "₹32.64",
+    "pts": "₹29.38",
+    "batch": "HAS 143",
+    "scheme": "10 + 3",
+    "comps": [
+      "Calpol-250 (GSK)",
+      "Crocin-240",
+      "Dolo-250"
+    ]
+  },
+  {
+    "id": "mmo_40",
+    "spec": "Pediatric",
+    "name": "PARAWEL-325 DT TAB - 10`s",
+    "comp": "Paracetamol 325mg Dispersible Tablet (Pineapple)",
+    "mrp": "₹28.75",
+    "ptr": "₹21.90",
+    "pts": "₹19.71",
+    "batch": "HPJ 441",
+    "scheme": "10 + 2",
+    "comps": [
+      "Verpol 325 (Verrmont Health Care)",
+      "Acenaz P 325 (Naz Pharma)",
+      "Medomol 300 (Medopharm)"
+    ]
+  },
+  {
+    "id": "mmo_41",
+    "spec": "GP / Physician",
+    "name": "PARAWEL-650 TAB - 15`s",
+    "comp": "Paracetamol 650mg Tablet",
+    "mrp": "₹32.29",
+    "ptr": "₹24.60",
+    "pts": "₹22.14",
+    "batch": "HPL 310B",
+    "scheme": "10 + 2",
+    "comps": [
+      "Dolo-650 (Micro)",
+      "Calpol-650 (GSK)",
+      "Crocin-650"
+    ]
+  },
+  {
+    "id": "mmo_42",
+    "spec": "Pediatric",
+    "name": "PARAWEL-M 100 SUSP - 60ml",
+    "comp": "Paracetamol 250mg + Mefenamic Acid 100mg / 5ml Suspension",
+    "mrp": "₹54.50",
+    "ptr": "₹43.60",
+    "pts": "₹40.11",
+    "batch": "HPA 123A",
+    "scheme": "10 + 3",
+    "comps": [
+      "Meftal-P Forte (Blue Cross)",
+      "Mefkind-P Forte"
+    ]
+  },
+  {
+    "id": "mmo_43",
+    "spec": "Pediatric",
+    "name": "PARAWEL-M 50 SUSP - 60ml",
+    "comp": "Paracetamol 125mg + Mefenamic Acid 50mg / 5ml Suspension",
+    "mrp": "₹52.50",
+    "ptr": "₹42.00",
+    "pts": "₹38.64",
+    "batch": "HPF 137",
+    "scheme": "10 + 3",
+    "comps": [
+      "Meftal-P (Blue Cross)",
+      "Mefkind-P (Mankind)"
+    ]
+  },
+  {
+    "id": "mmo_44",
+    "spec": "Dental",
+    "name": "PEDIDENT GEL - 70gm",
+    "comp": "458 ppm Fluoride + Xylitol 10% w/w Kids Toothpaste (Bubblegum)",
+    "mrp": "₹113.00",
+    "ptr": "₹86.10",
+    "pts": "₹77.49",
+    "batch": "B.PE26001",
+    "scheme": "10 + 2",
+    "comps": [
+      "Kidodent",
+      "Colgate Kids",
+      "Cheerio Gel"
+    ]
+  },
+  {
+    "id": "mmo_45",
+    "spec": "Derma",
+    "name": "PERMED GEL - 30gm",
+    "comp": "Permethrin 1% Soap / 5% Lotion / 5% Gel",
+    "mrp": "₹42.21",
+    "ptr": "₹33.77",
+    "pts": "₹31.07",
+    "batch": "HPG 150",
+    "scheme": "10 + 1",
+    "comps": [
+      "Perlice (Curatio)",
+      "Boliscab Plus (Glen Smith)",
+      "Perskin (Mediflower)",
+      "Scalp (DM Pharma)",
+      "AA-Mite (Bioniqe Health)",
+      "Scazid (Shyam Biotech)",
+      "Meta Scab (Dolvis Bio Pharma)"
+    ]
+  },
+  {
+    "id": "mmo_46",
+    "spec": "Derma",
+    "name": "PERMED LOTION - 60ml",
+    "comp": "Permethrin 1% Soap / 5% Lotion / 5% Gel",
+    "mrp": "₹64.89",
+    "ptr": "₹51.91",
+    "pts": "₹47.76",
+    "batch": "HPL 408",
+    "scheme": "10 + 1",
+    "comps": [
+      "Perlice (Curatio)",
+      "Boliscab Plus (Glen Smith)",
+      "Perskin (Mediflower)",
+      "Scalp (DM Pharma)",
+      "AA-Mite (Bioniqe Health)",
+      "Scazid (Shyam Biotech)",
+      "Meta Scab (Dolvis Bio Pharma)"
+    ]
+  },
+  {
+    "id": "mmo_47",
+    "spec": "Derma",
+    "name": "PERMED MEDICATED SOAP - 75 gm.",
+    "comp": "Permethrin 1% Soap / 5% Lotion / 5% Gel",
+    "mrp": "₹137.00",
+    "ptr": "₹104.38",
+    "pts": "₹93.94",
+    "batch": "HPT 229",
+    "scheme": "11 + 1",
+    "comps": [
+      "Perlice (Curatio)",
+      "Boliscab Plus (Glen Smith)",
+      "Perskin (Mediflower)",
+      "Scalp (DM Pharma)",
+      "AA-Mite (Bioniqe Health)",
+      "Scazid (Shyam Biotech)",
+      "Meta Scab (Dolvis Bio Pharma)"
+    ]
+  },
+  {
+    "id": "mmo_48",
+    "spec": "Dental",
+    "name": "PINK GUMS - 10gm",
+    "comp": "Chlorhexidine 1% + Metronidazole 1% + Lignocaine 2% Oral Gel",
+    "mrp": "₹77.00",
+    "ptr": "₹58.67",
+    "pts": "₹52.80",
+    "batch": "P24",
+    "scheme": "10 + 2",
+    "comps": [
+      "Metrogyl DG",
+      "Hexigel",
+      "Rexidin-M Forte"
+    ]
+  },
+  {
+    "id": "mmo_49",
+    "spec": "Derma",
+    "name": "POVIMED S OINTMENT - 15 gm.",
+    "comp": "Povidone-Iodine Antiseptic Ointment (15g)",
+    "mrp": "₹105.00",
+    "ptr": "₹80.00",
+    "pts": "₹72.00",
+    "batch": "HPS 132A",
+    "scheme": "10 + 2",
+    "comps": [
+      "Betadine (Win-Medicare)",
+      "Wokadine (Wockhardt)"
+    ]
+  },
+  {
+    "id": "mmo_50",
+    "spec": "GP / Physician",
+    "name": "PPL-D - 10`s",
+    "comp": "Pantoprazole 40mg (EC) + Domperidone 30mg (SR) Capsule",
+    "mrp": "₹141.00",
+    "ptr": "₹107.43",
+    "pts": "₹96.69",
+    "batch": "HPD 135",
+    "scheme": "10 + 3",
+    "comps": [
+      "Pan-D (Alkem)",
+      "Pantocid-DSR (Sun)",
+      "Pantodac-DSR (Zydus)"
+    ]
+  },
+  {
+    "id": "mmo_51",
+    "spec": "GP / Physician",
+    "name": "PPL-L CAP - 10`s",
+    "comp": "Pantoprazole 40mg (EC) + Levosulpiride 75mg (SR) Capsule",
+    "mrp": "₹270.00",
+    "ptr": "₹205.71",
+    "pts": "₹185.14",
+    "batch": "HPA 101A",
+    "scheme": "10 + 3",
+    "comps": [
+      "Pan-L (Alkem)",
+      "Pantocid-L (Sun)",
+      "Lesuride-P"
+    ]
+  },
+  {
+    "id": "mmo_52",
+    "spec": "Dental",
+    "name": "RINZIN MOUTH WASH - 80ml",
+    "comp": "Chlorhexidine Gluconate 0.2% w/w Mouthwash (Mint)",
+    "mrp": "₹56.00",
+    "ptr": "₹42.67",
+    "pts": "₹38.40",
+    "batch": "HRM 244",
+    "scheme": "10 + 2",
+    "comps": [
+      "Hexidine (ICPA)",
+      "Rexidin (Warren)",
+      "Clohex"
+    ]
+  },
+  {
+    "id": "mmo_53",
+    "spec": "Dental",
+    "name": "SENSOKARE F GEL - 100 gm.",
+    "comp": "Potassium Nitrate 5% + Sodium Monofluorophosphate 0.7% Gel",
+    "mrp": "₹153.00",
+    "ptr": "₹116.57",
+    "pts": "₹104.91",
+    "batch": "HSF 205",
+    "scheme": "10 + 2",
+    "comps": [
+      "Sensodyne Rapid",
+      "Thermoseal",
+      "Shy-NM"
+    ]
+  },
+  {
+    "id": "mmo_54",
+    "spec": "Dental",
+    "name": "SENSOKARE XT - 70gm",
+    "comp": "Nano-Hydroxyapatite + Potassium Nitrate + Fluoride 1000 ppm",
+    "mrp": "₹149.00",
+    "ptr": "₹113.52",
+    "pts": "₹102.17",
+    "batch": "B.ST26002",
+    "scheme": "10 + 2",
+    "comps": [
+      "Sensodyne Repair",
+      "Elsenz",
+      "Vantej"
+    ]
+  },
+  {
+    "id": "mmo_55",
+    "spec": "Derma",
+    "name": "SKINN-C MEDICATED SOAP - 75 gm.",
+    "comp": "Chlorhexidine Gluconate 1% + Vitamin E 1% + Titanium Dioxide 0.25% Soap",
+    "mrp": "₹135.00",
+    "ptr": "₹102.86",
+    "pts": "₹92.57",
+    "batch": "HSC 279",
+    "scheme": "11 + 1",
+    "comps": [
+      "Savlon Soap",
+      "Dettol Soap",
+      "Dermadew Soap"
+    ]
+  },
+  {
+    "id": "mmo_56",
+    "spec": "Dental",
+    "name": "TRIPCY D - 10`s",
+    "comp": "Trypsin-Chymotrypsin + Diclofenac / Aceclofenac Tablet",
+    "mrp": "₹247.00",
+    "ptr": "₹188.19",
+    "pts": "₹169.37",
+    "batch": "HTD 124A",
+    "scheme": "10 + 2",
+    "comps": [
+      "Chymoral Forte (Torrent)",
+      "Signoflam",
+      "Zerodol-TH"
+    ]
+  },
+  {
+    "id": "mmo_57",
+    "spec": "Pediatric",
+    "name": "X-RICH SYRUP - 200ml",
+    "comp": "Veg DHA 100mg + Elderberry 100mg + Beta-Glucan 40mg + Zinc + Multivitamins",
+    "mrp": "₹387.00",
+    "ptr": "₹294.86",
+    "pts": "₹265.37",
+    "batch": "FXR 131",
+    "scheme": "10 + 2",
+    "comps": [
+      "Zinco Resp (Apex)",
+      "Imki (Inzepera)",
+      "Kidimune Plus (Best Biotech)"
+    ]
+  },
+  {
+    "id": "mmo_58",
+    "spec": "Pediatric",
+    "name": "ZINCOLD DROPS - 15 ml",
+    "comp": "CPM 1mg + Phenylephrine 2.5mg + Paracetamol 125mg / ml Drops",
+    "mrp": "₹79.69",
+    "ptr": "₹60.72",
+    "pts": "₹54.64",
+    "batch": "HZD 126",
+    "scheme": "10 + 1",
+    "comps": [
+      "Maxtra (Zuventus)",
+      "Solvin Cold AF (IPCA)",
+      "Wikoryl-AF (Alembic)",
+      "Synarest-AF (Centaur)"
+    ]
+  },
+  {
+    "id": "mmo_59",
+    "spec": "Pediatric",
+    "name": "ZINCOLD JR. DT TAB - 10`s",
+    "comp": "Paracetamol 325mg + Phenylephrine 2.5mg + CPM 1mg DT (Pineapple)",
+    "mrp": "₹59.80",
+    "ptr": "₹45.56",
+    "pts": "₹41.01",
+    "batch": "HZT 140",
+    "scheme": "10 + 2",
+    "comps": [
+      "Sinarest Junior",
+      "Wikoryl Junior DT"
+    ]
+  },
+  {
+    "id": "mmo_60",
+    "spec": "GP / Physician",
+    "name": "ZINCOLD PLUS +TAB - 10`s",
+    "comp": "PCM 500mg + Phenylephrine 5mg + Caffeine 30mg + Diphenhydramine 25mg",
+    "mrp": "₹55.31",
+    "ptr": "₹42.14",
+    "pts": "₹37.93",
+    "batch": "HZP 508A",
+    "scheme": "10 + 3",
+    "comps": [
+      "Febrex Plus (Indoco)",
+      "Wikoryl (Alembic)",
+      "Solvin Cold (IPCA)",
+      "Flucold (Wallace)",
+      "Cozy Plus (Ind-Swift)"
+    ]
+  },
+  {
+    "id": "mmo_61",
+    "spec": "Pediatric",
+    "name": "ZINCOLD PLUS SYRUP - 60ml",
+    "comp": "CPM 2mg + Phenylephrine 5mg + PCM 250mg + Sodium Citrate 60mg / 5ml",
+    "mrp": "₹102.00",
+    "ptr": "₹77.71",
+    "pts": "₹69.94",
+    "batch": "HZA 163A",
+    "scheme": "10 + 2",
+    "comps": [
+      "T-Minic DS",
+      "Sinarest Plus Syrup"
+    ]
+  },
+  {
+    "id": "mmo_62",
+    "spec": "Pediatric",
+    "name": "ZINCOLD SYRUP NEW - 60ml",
+    "comp": "CPM 1mg + Phenylephrine 5mg + Paracetamol 125mg / 5ml Syrup",
+    "mrp": "₹99.00",
+    "ptr": "₹75.43",
+    "pts": "₹67.89",
+    "batch": "HZS 142A",
+    "scheme": "10 + 2",
+    "comps": [
+      "Maxtra-P (Zuventus)",
+      "Febrex Plus (Indoco)",
+      "Wikoryl (Alembic)",
+      "Solvin Cold (IPCA)",
+      "Flucold (Wallace)"
+    ]
+  },
+  {
+    "id": "mmo_63",
+    "spec": "GP / Physician",
+    "name": "ZINCOLD TABLETS - 15`s",
+    "comp": "CPM 2mg + Phenylephrine 10mg + Paracetamol 500mg Tablet",
+    "mrp": "₹105.00",
+    "ptr": "₹80.00",
+    "pts": "₹72.00",
+    "batch": "HZC 359",
+    "scheme": "10 + 2",
+    "comps": [
+      "Febrex Plus (Indoco)",
+      "Wikoryl (Alembic)",
+      "Solvin Cold (IPCA)",
+      "Flucold (Wallace)",
+      "Cozy Plus (Ind-Swift)"
+    ]
+  },
+  {
+    "id": "mmo_64",
+    "spec": "Pediatric",
+    "name": "ZINCOLD-AF DROPS - 15ml",
+    "comp": "CPM 2mg + Phenylephrine 5mg / 1ml Drops (Orange)",
+    "mrp": "₹80.00",
+    "ptr": "₹60.95",
+    "pts": "₹54.86",
+    "batch": "HPC 123A",
+    "scheme": "10 + 2",
+    "comps": [
+      "Maxtra (Zuventus)",
+      "Solvin Cold AF (IPCA)",
+      "Wikoryl-AF (Alembic)",
+      "Synarest-AF (Centaur)"
+    ]
+  },
+  {
+    "id": "mmo_65",
+    "spec": "Pediatric",
+    "name": "ZINCOLD-AF SYRUP - 60ml",
+    "comp": "CPM 2mg + Phenylephrine 5mg / 5ml Syrup (Orange)",
+    "mrp": "₹90.00",
+    "ptr": "₹68.57",
+    "pts": "₹61.71",
+    "batch": "HAF 123",
+    "scheme": "10 + 2",
+    "comps": [
+      "Maxtra (Zuventus)",
+      "Solvin Cold AF (IPCA)",
+      "Wikoryl-AF (Alembic)",
+      "Synarest-AF (Centaur)"
+    ]
+  },
+  {
+    "id": "mmo_66",
+    "spec": "GP / Physician",
+    "name": "ZINOFIL FORTE TABLETS - 10`s",
+    "comp": "Zinofil Anti-allergic / Cough Tablet",
+    "mrp": "₹56.00",
+    "ptr": "₹42.67",
+    "pts": "₹38.40",
+    "batch": "HZF 201",
+    "scheme": "10 + 2",
+    "comps": [
+      "Montair",
+      "Levocet",
+      "Cetzine"
+    ]
+  },
+  {
+    "id": "mmo_67",
+    "spec": "GP / Physician",
+    "name": "ZINOFIL TABLETS - 10`s",
+    "comp": "Zinofil Anti-allergic / Cough Tablet",
+    "mrp": "₹28.50",
+    "ptr": "₹21.71",
+    "pts": "₹19.54",
+    "batch": "HZL 201",
+    "scheme": "10 + 2",
+    "comps": [
+      "Montair",
+      "Levocet",
+      "Cetzine"
+    ]
+  },
+  {
+    "id": "mmo_68",
+    "spec": "GP / Physician",
+    "name": "B-LIV FORTE TAB - 10`s",
+    "comp": "B-Liv Forte Hepatoprotective Tablet",
+    "mrp": "₹455.00",
+    "ptr": "₹346.67",
+    "pts": "₹312.00",
+    "batch": "HBT 104",
+    "scheme": "9 + 1",
+    "comps": [
+      "Liv.52 (Himalaya)",
+      "Udiliv (Abbott)",
+      "Silybon"
+    ]
+  }
+];
 
       const SPECIALTIES = ["All", "Pediatric", "GP / Physician", "Derma", "Dental"];
       const STATUS_FILTERS = ["All", "Filled Only", "Fast Moving", "Slow Moving", "Not Available"];
@@ -548,7 +1681,7 @@
           const entry = currentBrandData[p.id];
           if (activeStatusFilter === "Filled Only" && !(entry && (entry.status || (entry.comps && entry.comps.length)))) return false;
           if (["Fast Moving", "Slow Moving", "Not Available"].includes(activeStatusFilter) && (!entry || entry.status !== activeStatusFilter)) return false;
-          if (q && !`${p.name} ${p.comp} ${p.spec} ${p.comps.join(" ")} ${(entry && entry.customComps || []).join(" ")}`.toLowerCase().includes(q)) return false;
+          if (q && !`${p.name} ${p.comp} ${p.spec} ${p.batch} ${(p.comps || []).join(" ")} ${(entry && entry.customComps || []).join(" ")}`.toLowerCase().includes(q)) return false;
           return true;
         });
         document.getElementById("results-count").textContent = `Showing ${filtered.length} of ${PRODUCTS.length} brands`;
@@ -560,11 +1693,16 @@
         listEl.innerHTML = filtered.map((p) => {
           const entry = currentBrandData[p.id] || { status: "", comps: [], customComps: [] };
           const hasData = !!(entry.status || (entry.comps && entry.comps.length));
-          const allComps = [...p.comps, ...(entry.customComps || [])];
+          const allComps = [...(p.comps || []), ...(entry.customComps || [])];
           return `<div class="product-card ${hasData ? "has-data" : ""}" data-id="${p.id}">
             <div class="prod-header"><h4 class="prod-name">${p.name}</h4><span class="spec-tag">${p.spec}</span></div>
             <div class="comp-badge">${p.comp}</div>
-            <div class="prod-meta"><span class="meta-chip">MRP: ${p.mrp}</span><span class="meta-chip scheme">Scheme: ${p.scheme}</span></div>
+            <div class="prod-meta">
+              <span class="meta-chip">MRP: ${p.mrp}</span>
+              <span class="meta-chip">PTR: ${p.ptr}</span>
+              <span class="meta-chip">PTS: ${p.pts}</span>
+              ${p.scheme ? `<span class="meta-chip scheme">Scheme: ${p.scheme}</span>` : ""}
+            </div>
             <div class="status-row">
               <button type="button" class="status-btn ${entry.status === "Fast Moving" ? "active-fast" : ""}" data-act="status" data-val="Fast Moving">Fast Moving</button>
               <button type="button" class="status-btn ${entry.status === "Slow Moving" ? "active-slow" : ""}" data-act="status" data-val="Slow Moving">Slow Moving</button>
@@ -771,12 +1909,12 @@
 
       document.getElementById("export-csv-btn").onclick = () => {
         if (!visits.length) return showToast("No visits to export!", true);
-        let csv = "Date,Area,Chemist,Doctor,Specialty,Brand,Status,Competitors,Notes\n";
+        let csv = "Date,Area,Chemist,Doctor,Specialty,Brand,MRP,PTR,PTS,Scheme,Status,Competitors,Notes\n";
         visits.forEach((v) => {
           Object.entries(v.brands || {}).forEach(([pid, b]) => {
             if (!b.status && !(b.comps && b.comps.length)) return;
-            const p = PRODUCTS.find((x) => x.id === pid) || { name: pid, spec: "" };
-            csv += [v.date, v.area, v.chemistName, v.doctorName, p.spec, p.name, b.status, (b.comps || []).join(" | "), v.notes]
+            const p = PRODUCTS.find((x) => x.id === pid) || { name: pid, spec: "", mrp: "", ptr: "", pts: "", scheme: "" };
+            csv += [v.date, v.area, v.chemistName, v.doctorName, p.spec, p.name, p.mrp, p.ptr, p.pts, p.scheme, b.status, (b.comps || []).join(" | "), v.notes]
               .map((val) => `"${String(val || "").replace(/"/g, '""')}"`).join(",") + "\n";
           });
         });
