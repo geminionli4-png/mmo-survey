@@ -1,0 +1,857 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MMO Chemist & Doctor Survey — Ratnagiri</title>
+  <style>
+    :root {
+      --navy: #0C3249;
+      --navy-dark: #072030;
+      --red: #C11720;
+      --sky: #679CBC;
+      --sky-light: #e7f1f7;
+      --cream: #FFF8EC;
+      --white: #FFFFFF;
+      --green: #16794C;
+      --green-light: #e8f6ef;
+      --amber: #B45309;
+      --amber-light: #fef3c7;
+      --muted: #516575;
+      --border: #d7e2ea;
+      --shadow: 0 2px 10px rgba(12, 50, 73, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--navy) 0%, #124564 100%);
+      color: var(--white);
+      padding: 12px 14px 10px;
+      box-shadow: 0 2px 12px rgba(12, 50, 73, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #d6e8f2;
+    }
+
+    .saved-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .saved-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+
+    /* NAV TABS */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 900px;
+      margin: 10px auto 0;
+    }
+
+    .nav-tab {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e4f0f6;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px 12px 104px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-cream {
+      background: #fffdf8;
+      border: 1.5px solid var(--sky);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* EDIT BANNER */
+    .edit-banner {
+      background: var(--amber-light);
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .edit-banner button {
+      border: none;
+      background: #92400e;
+      color: var(--white);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* FORM GRID */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(103, 156, 188, 0.2);
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-save {
+      background: var(--green);
+      color: var(--white);
+      box-shadow: 0 3px 8px rgba(22, 121, 76, 0.28);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-sky {
+      background: var(--sky-light);
+      color: var(--navy);
+      border: 1.5px solid var(--sky);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--red);
+      border: 1.5px solid #fca5a5;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .top-save-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    /* SEARCH & FILTERS */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 11px 36px 11px 12px;
+      border: 1.5px solid var(--navy);
+      border-radius: 12px;
+      font-size: 14px;
+      background: var(--white);
+      color: var(--navy);
+      outline: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: var(--navy);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .pill-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .pill-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .filter-pill.sub-active {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    .results-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 4px 2px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .product-card.has-data {
+      border-color: var(--green);
+      background: #fbfffd;
+    }
+
+    .prod-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .prod-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .spec-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--sky-light);
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .comp-badge {
+      display: inline-block;
+      background: var(--cream);
+      border: 1px solid #f0d8ab;
+      color: #6b4506;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      margin: 2px 0 8px;
+      line-height: 1.3;
+    }
+
+    .prod-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .meta-chip {
+      background: #f1f5f9;
+      color: var(--navy);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .meta-chip.scheme {
+      background: #fee2e2;
+      color: var(--red);
+    }
+
+    /* STATUS TOGGLES */
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .status-btn {
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .status-btn.active-fast {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .status-btn.active-slow {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--white);
+    }
+
+    .status-btn.active-na {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    /* COMPETITOR CHIPS */
+    .comp-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 5px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .comp-chip {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .comp-chip.selected {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .comp-chip.add-custom {
+      background: var(--white);
+      border-style: dashed;
+      border-color: var(--sky);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .custom-comp-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .custom-comp-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1.5px solid var(--sky);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    /* STICKY BOTTOM BAR */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--white);
+      border-top: 2px solid var(--navy);
+      padding: 10px 12px;
+      box-shadow: 0 -4px 16px rgba(12, 50, 73, 0.14);
+    }
+
+    .sticky-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-stats {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .sticky-stats strong {
+      color: var(--red);
+      font-size: 13px;
+    }
+
+    /* SAVED VISITS */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .visit-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .visit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .visit-head h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .visit-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .visit-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .v-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--sky-light);
+      color: var(--navy);
+    }
+
+    .v-pill.fast { background: var(--green-light); color: var(--green); }
+    .v-pill.slow { background: var(--amber-light); color: var(--amber); }
+    .v-pill.na { background: #fee2e2; color: var(--red); }
+
+    .visit-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* SUMMARY BAR CHARTS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-box {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e9eff4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--navy);
+    }
+
+    .bar-fill.fast { background: var(--green); }
+    .bar-fill.comp { background: var(--red); }
+
+    /* MODAL & TOAST */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 32, 48, 0.58);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .modal-box p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--green);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.error {
+      background: var(--red);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--white);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-title">
+        <h1>MMO Chemist &amp; Doctor Survey</h1>
+        <p>Med Manor Organics • Ratnagiri, Maharashtra (Offline Ready)</p>
+      </div>
+      <div class="saved-badge" id="header-saved-badge" title="Saved safely in IndexedDB & localStorage">
+        <span class="saved-dot"></span>
+        <span>Saved: <strong id="header-saved-count">0</strong></span>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active" data-tab="survey" id="tab-btn-survey">New Survey</button>
+      <button type="button" class="nav-tab" data-tab="saved" id="tab-btn-saved">Saved Visits (<span id="nav-visit-count">0</span>)</button>
+      <button type="button" class="nav-tab" data-tab="summary" id="tab-btn-summary">Summary</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: NEW SURVEY ==================== -->
+    <section id="tab-survey">
+      <div id="edit-banner" class="edit-banner hidden">
+        <span id="edit-banner-text">Editing saved visit</span>
+        <button type="button" id="cancel-edit-btn">Cancel Edit</button>
+      </div>
+
+      <!-- CHEMIST & DOCTOR CARD -->
+      <div class="card card-cream">
+        <div class="card-title">
+          <span>Chemist &amp; Doctor Details</span>
+          <span style="font-size:11px; color:var(--red); font-weight:800;">Auto-Draft ON</span>
+        </div>
+        <div class="form-grid two-col">
+          <div class="field">
+            <label for="chemist-name">Chemist / Medical Shop Name *</label>
+            <input type="text" id="chemist-name" placeholder="e.g., Shree Ganesh Medical" />
+          </div>
+          <div class="field">
+            <label for="doctor-name">Doctor Name (डॉक्टरचे नाव)</label>
+            <input type="text" id="doctor-name" placeholder="e.g., Dr. Kulkarni (Pedia)" />
+          </div>
+          <div class="field">
+            <label for="chemist-area">Ratnagiri Area</label>
+            <select id="chemist-area">
+              <option value="Maruti Mandir">Maruti Mandir</option>
+              <option value="Salvi Stop">Salvi Stop</option>
+              <option value="Ram Ali">Ram Ali</option>
+              <option value="Shivaji Nagar">Shivaji Nagar</option>
+              <option value="Nachane">Nachane</option>
+              <option value="Khed">Khed</option>
+              <option value="Chiplun">Chiplun</option>
+              <option value="Lanja">Lanja</option>
+              <option value="Rajapur">Rajapur</option>
+              <option value="Sangameshwar">Sangameshwar</option>
+              <option value="Dapoli">Dapoli</option>
+              <option value="Guhagar">Guhagar</option>
+              <option value="Other Ratnagiri">Other Ratnagiri</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visit-date">Visit Date</label>
+            <input type="date" id="visit-date" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="visit-notes">Field Notes / Chemist Feedback</label>
+          <textarea id="visit-notes" rows="2" placeholder="Stock demand, scheme expectations, doctor remarks..."></textarea>
+        </div>
+        <div class="top-save-row">
+          <button type="button" class="btn btn-save btn-full" id="top-save-btn">SAVE SURVEY</button>
+          <button type="button" class="btn btn-sky" id="top-reset-btn">Clear Form</button>
+        </div>
+      </div>
+
+      <!-- SEARCH & SPECIALTY FILTERS -->
+      <div class="search-wrap">
+        <input type="text" id="brand-search" placeholder="Search Brand, Content (e.g. Bilastine), or Competitor..." />
+        <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear search">×</button>
+      </div>
+
+      <div class="pill-strip" id="specialty-pills"></div>
+      <div class="pill-strip" id="status-filter-pills"></div>
+
+      <div class="results-meta">
+        
